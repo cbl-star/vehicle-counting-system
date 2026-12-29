@@ -4,6 +4,9 @@
 扩展实现了一个具有实际功能的小型应用：**道路车辆越线自动计数系统**，支持小汽车、摩托车、公交车、
 卡车四类车辆的检测、跟踪、方向判别、越线计数、结果可视化与统计报表输出。
 
+- **GitHub 仓库**：https://github.com/cbl-star/vehicle-counting-system
+- **克隆运行**：`git clone https://github.com/cbl-star/vehicle-counting-system.git`
+
 ## 一、原开源项目
 
 | 项目 | 地址 | 说明 |
@@ -40,7 +43,7 @@ vehicle-counting-system/
 │   ├── transcode.py        # 高分辨率视频转码为 720p（CPU 推理加速）
 │   ├── inspect_video.py    # 抽取视频参考帧，辅助选择计数线
 │   └── debug_track.py      # 逐帧打印跟踪中心点，便于排查
-├── samples/                # 示例输入（vehicles.mp4、car-detection.mp4、bus.jpg）
+├── samples/                # 示例输入（vehicles.mp4、bus.jpg）
 ├── outputs/                # 运行结果（标注视频、CSV、图表、截图）
 ├── requirements.txt
 └── README.md

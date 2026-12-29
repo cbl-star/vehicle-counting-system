@@ -24,3 +24,6 @@ outputs/inspect/
 
 # Word 临时锁文件
 ~$*
+
+# 构建产物
+report_build/preview.pdf

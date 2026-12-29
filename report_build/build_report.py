@@ -160,6 +160,16 @@ def make_table(headers, rows, widths=None, body_align=None):
         for j, wcm in enumerate(widths):
             for row in table.rows:
                 row.cells[j].width = Cm(wcm)
+
+    # 小表整体保持在同一页：除最后一行外，单元格段落与下一行同页；表题与首行同页
+    for row in table.rows[:-1]:
+        for c in row.cells:
+            for pgh in c.paragraphs:
+                pgh.paragraph_format.keep_with_next = True
+    prev_el = tbl.getprevious()
+    if prev_el is not None and prev_el.tag == qn("w:p"):
+        from docx.text.paragraph import Paragraph
+        Paragraph(prev_el, table._parent).paragraph_format.keep_with_next = True
     return table
 
 def code_block(code, size=9):
@@ -218,12 +228,12 @@ para("——基于 YOLOv8 与 ByteTrack 的车辆自动计数系统", size=15, c
 cover_items = [
     ("课程名称", "计算机视觉（开源项目实践）"),
     ("实践题目", "基于 YOLOv8 与 ByteTrack 的车辆自动计数系统"),
-    ("专　　业", "＿＿＿＿＿＿＿＿＿＿（请按教务系统填写）"),
+    ("专　　业", "人工智能"),
     ("班　　级", "智城2402班"),
     ("学　　号", "2429020039"),
     ("姓　　名", "陈贝琳"),
     ("学　　院", "人工智能与机器人学院"),
-    ("指导教师", "＿＿＿＿＿＿＿＿＿＿（请填写本课程教师）"),
+    ("指导教师", "文　豪"),
 ]
 for label, value in cover_items:
     p = doc.add_paragraph()
@@ -373,7 +383,7 @@ code_block(
     "│   ├── transcode.py        # 4K 视频转码为 720p\n"
     "│   ├── inspect_video.py    # 抽取参考帧以选择计数线\n"
     "│   └── debug_track.py      # 逐帧打印轨迹中心点，便于排查\n"
-    "├── samples/                # vehicles.mp4、car-detection.mp4、bus.jpg\n"
+    "├── samples/                # vehicles.mp4（主演示视频）、bus.jpg\n"
     "├── outputs/                # 标注视频、CSV、柱状图、关键帧截图\n"
     "├── requirements.txt\n"
     "└── README.md"
@@ -440,12 +450,13 @@ make_table(
 )
 add_image(FIGS / "fig_chart.png", 13.5)
 caption("图 4　车辆越线计数结果柱状图")
-para("每一次越线均写入 crossing_events.csv，包含帧号、时间、跟踪 ID、类别、方向与中心点坐标，共 9 条记录，节选如表 4 所示（完整数据见项目 outputs 目录）。")
-caption("表 4　越线事件明细（节选，完整 9 条见 CSV）")
+para("每一次越线均写入 crossing_events.csv，包含帧号、时间、跟踪 ID、类别、方向与中心点坐标，共 9 条记录，全部明细如表 4 所示（CSV 文件位于项目 outputs 目录）。")
+caption("表 4　越线事件明细（共 9 条）")
 make_table(
     ["帧号", "时间(s)", "ID", "类别", "方向", "x", "y"],
     [
         ["30", "1.20", "2", "小汽车", "下行", "494.0", "497.5"],
+        ["40", "1.60", "4", "小汽车", "下行", "502.3", "498.7"],
         ["49", "1.96", "3", "卡车", "下行", "250.4", "498.0"],
         ["56", "2.24", "9", "小汽车", "上行", "1068.1", "495.6"],
         ["232", "9.28", "10", "小汽车", "下行", "356.5", "500.2"],
@@ -480,19 +491,17 @@ para("后续可从以下方向改进：一是引入区域检测（ROI）与轨�
 
 # ---------- 7 GitHub ----------
 h1("7 GitHub 提交与复现说明")
-para("项目代码与演示产物将提交至 GitHub 仓库（仓库地址以实际创建为准，建议命名 vehicle-counting-system）：")
-code_block("https://github.com/你的用户名/vehicle-counting-system")
-para("仓库提交物包括：全部源码（config.py、vehicle_counter.py、run_demo.py、tools/）、requirements.txt、README.md、示例视频 samples/vehicles.mp4、运行结果 outputs/（标注视频、CSV、柱状图、截图）以及本实验报告。模型权重 yolov8s.pt 已在 .gitignore 中忽略，首次运行时由 Ultralytics 自动下载。")
-para("本地初始化并推送的常用命令如下（需先在 GitHub 新建一个空仓库，不要勾选 README）：")
+para("项目代码与演示产物已提交至 GitHub 仓库（公开仓库）：")
+code_block("https://github.com/cbl-star/vehicle-counting-system")
+para("仓库提交物包括：全部源码（config.py、vehicle_counter.py、run_demo.py、tools/）、requirements.txt、README.md、示例视频 samples/vehicles.mp4、运行结果 outputs/（标注视频、CSV、柱状图、截图）以及本实验报告（Word 与 PDF 版本）。模型权重 yolov8s.pt 已在 .gitignore 中忽略，首次运行时由 Ultralytics 自动下载。")
+para("老师或同学克隆仓库并复现全部结果的常用命令如下：")
 code_block(
-    "git init\n"
-    "git add .\n"
-    "git commit -m \"feat: YOLOv8+ByteTrack 车辆自动计数系统\"\n"
-    "git branch -M main\n"
-    "git remote add origin https://github.com/你的用户名/vehicle-counting-system.git\n"
-    "git push -u origin main"
+    "git clone https://github.com/cbl-star/vehicle-counting-system.git\n"
+    "cd vehicle-counting-system\n"
+    "pip install -r requirements.txt\n"
+    "python run_demo.py"
 )
-para("老师或同学克隆仓库后，按 README 安装依赖、执行 python run_demo.py 即可复现全部结果。")
+para("如在本机已有代码目录中更新，可执行 git pull 同步最新提交；运行方式与参数说明详见仓库 README.md。")
 
 # ---------- 参考文献 ----------
 h1("参考文献")
