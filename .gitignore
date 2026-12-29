@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# 模型权重（首次运行自动下载，不入库）
+*.pt
+*.pth
+
+# 运行日志
+*.log
+
+# 系统文件
+Thumbs.db
+.DS_Store
+
+# 大体量原始素材与探索性中间产物（保留主演示视频与最终截图）
+samples/vehicles_4k.mp4
+samples/car-detection.mp4
+samples/street-detection.mp4
+samples/vtest.avi
+outputs/inspect/
+
+# Word 临时锁文件
+~$*

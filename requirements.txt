@@ -1,0 +1,14 @@
+# 车辆自动计数系统依赖（Python 3.9 ~ 3.11，CPU 可运行）
+# 本机实测版本：Python 3.9 / torch 2.5.1+cpu / torchvision 0.20.1+cpu /
+#             ultralytics 8.4.265 / opencv-python 4.13.0 / numpy 1.26.4 /
+#             pandas 2.3.3 / matplotlib 3.9.4 / pillow 9.5.0
+# 无 NVIDIA 显卡时，建议先安装 CPU 版 torch：
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+ultralytics==8.4.265
+torch>=2.0.0
+torchvision>=0.15.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+pandas>=2.0.0
+matplotlib>=3.7.0
+pillow>=9.0.0
